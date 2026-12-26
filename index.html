@@ -4,14 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Я тебя люблю ❤️</title>
+<title>Я тебя люблю ❤️🎄</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-background:#08000b;
-overflow:hidden;
-font-family:Arial,sans-serif;
-}
+body{background:#090b18;overflow:hidden;font-family:Arial,sans-serif}
 canvas{display:block;width:100vw;height:100vh}
 </style>
 </head>
@@ -20,89 +16,248 @@ canvas{display:block;width:100vw;height:100vh}
 <script>
 const c=document.getElementById("love");
 const ctx=c.getContext("2d");
-let W,H,dpr,particles=[];
+let W,H,dpr,snow=[];
+let heartSize=150,cx=0,cy=0;
 
 function resize(){
-dpr=Math.min(devicePixelRatio||1,1.5);
-W=innerWidth;H=innerHeight;
-c.width=W*dpr;c.height=H*dpr;
-ctx.setTransform(dpr,0,0,dpr,0,0);
+ dpr=Math.min(devicePixelRatio||1,2);
+ W=innerWidth; H=innerHeight;
+ c.width=W*dpr; c.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ heartSize=Math.min(W*.43,H*.32);
+ cx=W/2; cy=H*.39;
+ snow=Array.from({length:Math.min(150,Math.floor(W*H/4500))},()=>({
+  x:Math.random()*W,y:Math.random()*H,
+  r:Math.random()*2.5+.5,
+  v:Math.random()*.8+.35,
+  drift:Math.random()*1.2-.6
+ }));
 }
 addEventListener("resize",resize);
 resize();
 
-for(let i=0;i<35;i++)
-particles.push({
-x:Math.random()*W,
-y:Math.random()*H,
-s:Math.random()*2+1,
-v:.2+Math.random()*.4
-});
+function heartPath(){
+ ctx.beginPath();
+ ctx.moveTo(0,.82);
+ ctx.bezierCurveTo(-1.15,.12,-1.05,-.65,-.45,-.78);
+ ctx.bezierCurveTo(-.15,-.85,0,-.62,0,-.48);
+ ctx.bezierCurveTo(0,-.62,.15,-.85,.45,-.78);
+ ctx.bezierCurveTo(1.05,-.65,1.15,.12,0,.82);
+ ctx.closePath();
+}
+
+function drawSnow(){
+ for(const p of snow){
+  p.y+=p.v;
+  p.x+=p.drift*.25;
+  if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
+  if(p.x>W)p.x=0;
+  if(p.x<0)p.x=W;
+  ctx.beginPath();
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.shadowColor="#bdeaff";
+  ctx.shadowBlur=8;
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.shadowBlur=0;
+}
+
+function drawLeaf(x,y,a,color){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(a);
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.ellipse(0,0,.09,.035,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.restore();
+}
+
+function drawGarland(){
+ ctx.lineCap="round";
+ ctx.strokeStyle="#245d36";
+ ctx.lineWidth=.035;
+ ctx.beginPath();
+ ctx.moveTo(-.88,-.36);
+ ctx.bezierCurveTo(-.68,-.83,-.25,-.65,0,-.52);
+ ctx.bezierCurveTo(.25,-.65,.68,-.83,.88,-.36);
+ ctx.stroke();
+
+ for(let side of [-1,1]){
+  for(let i=0;i<13;i++){
+   let t=i/12;
+   let x=side*(.88-t*.88);
+   let y=-.36-.35*Math.sin(t*Math.PI*.85);
+   drawLeaf(x,y,-.7,"#267344");
+   drawLeaf(x,y+.045,.7,"#398b4e");
+  }
+ }
+ for(let i=0;i<7;i++){
+  let x=-.72+i*.24;
+  let y=-.48-.23*Math.sin((x+.85)*Math.PI/1.7);
+  ctx.beginPath();
+  ctx.fillStyle=i%2?"#ffcf68":"#e83465";
+  ctx.shadowColor=ctx.fillStyle;
+  ctx.shadowBlur=10;
+  ctx.arc(x,y,.035,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.shadowBlur=0;
+}
+
+function drawHeart(t){
+ ctx.save();
+ ctx.translate(cx,cy);
+ ctx.scale(heartSize,heartSize);
+ let pulse=1+Math.sin(t*.0015)*.025;
+ ctx.scale(pulse,pulse);
+
+ heartPath();
+ ctx.shadowColor="#ff168f";
+ ctx.shadowBlur=35;
+ ctx.fillStyle="rgba(255,30,130,.18)";
+ ctx.fill();
+ ctx.shadowBlur=0;
+
+ ctx.save();
+ heartPath();
+ ctx.clip();
+
+ let grad=ctx.createLinearGradient(-.7,-.8,.7,.8);
+ grad.addColorStop(0,"#fff0fa");
+ grad.addColorStop(.5,"#ff4ca8");
+ grad.addColorStop(1,"#ffb4dc");
+ ctx.fillStyle=grad;
+ ctx.shadowColor="#ff168f";
+ ctx.shadowBlur=8;
+ ctx.font="bold .075px Arial";
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+
+ for(let row=0;row<17;row++){
+  let y=((row*.115+t*.00012)%1.9)-.95;
+  for(let x=-1.1;x<=1.1;x+=.52){
+   ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ♥",x,y);
+  }
+ }
+ ctx.restore();
+
+ heartPath();
+ ctx.strokeStyle="rgba(255,170,220,.8)";
+ ctx.lineWidth=.012;
+ ctx.stroke();
+
+ drawGarland();
+ ctx.restore();
+}
+
+function drawSnowman(y){
+ let x=W/2;
+ ctx.save();
+ ctx.translate(x,y);
+
+ // Тень и снежные сугробы
+ ctx.fillStyle="rgba(220,240,255,.25)";
+ ctx.beginPath();
+ ctx.ellipse(0,40,65,10,0,0,Math.PI*2);
+ ctx.fill();
+
+ // Тело
+ ctx.fillStyle="#f8fcff";
+ ctx.shadowColor="#b8e7ff";
+ ctx.shadowBlur=12;
+ ctx.beginPath();ctx.arc(0,17,25,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(0,-17,18,0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;
+
+ // Глаза
+ ctx.fillStyle="#172238";
+ ctx.beginPath();ctx.arc(-6,-21,2.2,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(6,-21,2.2,0,7);ctx.fill();
+
+ // Морковка
+ ctx.fillStyle="#ff9b35";
+ ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(13,-13);ctx.lineTo(0,-10);ctx.fill();
+
+ // Пуговицы
+ ctx.fillStyle="#29344d";
+ for(let yy=2;yy<=24;yy+=10){
+  ctx.beginPath();ctx.arc(0,yy,2,0,7);ctx.fill();
+ }
+
+ // Шарф
+ ctx.fillStyle="#e52e68";
+ ctx.fillRect(-18,-5,36,6);
+ ctx.fillRect(8,-3,6,17);
+
+ // Шапка
+ ctx.fillStyle="#b51d50";
+ ctx.fillRect(-17,-43,34,7);
+ ctx.fillRect(-11,-60,22,18);
+ ctx.fillStyle="#fff";
+ ctx.beginPath();ctx.arc(0,-61,4,0,7);ctx.fill();
+
+ // Руки
+ ctx.strokeStyle="#75452d";
+ ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(-22,8);ctx.lineTo(-38,-2);ctx.lineTo(-43,-9);
+ ctx.moveTo(22,8);ctx.lineTo(38,-2);ctx.lineTo(43,-9);
+ ctx.stroke();
+
+ ctx.restore();
+}
 
 function draw(t){
-ctx.clearRect(0,0,W,H);
+ ctx.clearRect(0,0,W,H);
 
-for(let p of particles){
-p.y-=p.v;
-if(p.y<0){p.y=H;p.x=Math.random()*W}
-ctx.fillStyle="#ff70b8";
-ctx.globalAlpha=.5;
-ctx.beginPath();
-ctx.arc(p.x,p.y,p.s,0,7);
-ctx.fill();
+ let bg=ctx.createLinearGradient(0,0,0,H);
+ bg.addColorStop(0,"#090b20");
+ bg.addColorStop(1,"#24102c");
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,W,H);
+
+ // Звёздочки
+ for(let i=0;i<35;i++){
+  let x=(i*137)%W;
+  let y=(i*83)%H;
+  ctx.globalAlpha=.3+Math.sin(t*.001+i)*.25;
+  ctx.fillStyle="#fff2c9";
+  ctx.fillRect(x,y,2,2);
+ }
+ ctx.globalAlpha=1;
+
+ drawSnow();
+
+ ctx.textAlign="center";
+ ctx.font="bold 17px Arial";
+ ctx.fillStyle="#ffe5f3";
+ ctx.shadowColor="#ff5cac";
+ ctx.shadowBlur=15;
+ ctx.fillText("С НОВЫМ ГОДОМ, МАМА! 🎄",W/2,35);
+ ctx.shadowBlur=0;
+
+ drawHeart(t);
+
+ let snowmanY=Math.min(H-95,cy+heartSize*.95+65);
+ drawSnowman(snowmanY);
+
+ // Нижняя надпись и снежная шапочка
+ ctx.font="bold 19px Arial";
+ ctx.textAlign="center";
+ ctx.fillStyle="#ffb5dc";
+ ctx.shadowColor="#ff168f";
+ ctx.shadowBlur=13;
+ ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ❤️",W/2,H-35);
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle="#fff";
+ ctx.beginPath();
+ ctx.ellipse(W/2,H-52,105,5,0,0,Math.PI*2);
+ ctx.fill();
+
+ requestAnimationFrame(draw);
 }
-ctx.globalAlpha=1;
-
-let s=Math.min(W*.38,H*.4)*
-(1+Math.sin(t*.0018)*.025);
-let cx=W/2,cy=H/2;
-
-ctx.save();
-ctx.translate(cx,cy);
-ctx.scale(s,s);
-ctx.beginPath();
-ctx.moveTo(0,.35);
-ctx.bezierCurveTo(-.95,-.15,-.55,-.9,0,-.48);
-ctx.bezierCurveTo(.55,-.9,.95,-.15,0,.35);
-ctx.closePath();
-ctx.shadowColor="#ff168f";
-ctx.shadowBlur=30;
-ctx.fillStyle="rgba(255,20,130,.12)";
-ctx.fill();
-ctx.clip();
-
-ctx.font="bold .075px Arial";
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-
-let grad=ctx.createLinearGradient(-1,-1,1,1);
-grad.addColorStop(0,"#fff0fa");
-grad.addColorStop(.5,"#ff168f");
-grad.addColorStop(1,"#ff9bda");
-
-ctx.fillStyle=grad;
-ctx.shadowColor="#ff1493";
-ctx.shadowBlur=8;
-
-for(let y=-1;y<1;y+=.105){
-for(let x=-1.5;x<1.5;x+=.65){
-ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ♥",x,y);
-}
-}
-ctx.restore();
-
-ctx.globalAlpha=1;
-ctx.textAlign="center";
-ctx.font="bold 17px Arial";
-ctx.fillStyle="#ff9bd5";
-ctx.shadowColor="#ff1493";
-ctx.shadowBlur=15;
-ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ❤️",cx,cy+s*.9);
-ctx.shadowBlur=0;
-
-requestAnimationFrame(draw);
-}
-
 requestAnimationFrame(draw);
 </script>
 </body>
