@@ -4,30 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Я тебя люблю ❤️🎄</title>
+<title>Для самой лучшей мамы ❤️</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#090b18;overflow:hidden;font-family:Arial,sans-serif}
-canvas{display:block;width:100vw;height:100vh}
+body{
+ background:#090b1c;
+ overflow:hidden;
+ font-family:Arial,sans-serif;
+}
+canvas{
+ display:block;
+ width:100vw;
+ height:100vh;
+}
+
+/* Открытка */
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#100b24,#40152f,#130d25);
+ transition:opacity 1.5s ease;
+}
+#postcard{
+ width:86%;
+ max-width:370px;
+ padding:35px 22px;
+ text-align:center;
+ color:#b52d68;
+ background:linear-gradient(145deg,#fff8fb,#ffe6f0);
+ border:5px double #e9a1bd;
+ border-radius:18px;
+ box-shadow:0 0 40px #ff5ba7;
+ animation:float 3s ease-in-out infinite;
+}
+.envelope{
+ font-size:85px;
+ margin-bottom:15px;
+}
+#postcard h1{
+ font-size:27px;
+ margin-bottom:18px;
+}
+#postcard p{
+ font-size:21px;
+ margin-bottom:25px;
+}
+#openCard{
+ border:0;
+ border-radius:30px;
+ padding:15px 32px;
+ color:white;
+ background:#e83d87;
+ font-size:17px;
+ font-weight:bold;
+ box-shadow:0 5px 15px #e83d8766;
+}
+#openCard:active{transform:scale(.95)}
+
+#greeting{
+ display:none;
+ width:100%;
+ padding:22px;
+ text-align:center;
+ animation:appear 1.5s ease;
+}
+.letter{
+ max-width:370px;
+ margin:auto;
+ padding:35px 22px;
+ color:#b52d68;
+ background:#fff0f6;
+ border:5px double #e9a1bd;
+ border-radius:18px;
+ box-shadow:0 0 40px #ff5ba7;
+}
+.letter h1{
+ font-size:28px;
+ margin:20px 0;
+}
+.letter p{
+ font-size:22px;
+ line-height:1.6;
+}
+#intro.hide{
+ opacity:0;
+ pointer-events:none;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+@keyframes appear{
+ from{opacity:0;transform:scale(.8)}
+ to{opacity:1;transform:scale(1)}
+}
 </style>
 </head>
 <body>
+
 <canvas id="love"></canvas>
+
+<div id="intro">
+ <div id="postcard">
+  <div class="envelope">💌</div>
+  <h1>Для самой лучшей мамы ❤️</h1>
+  <p>Открой меня 🎄</p>
+  <button id="openCard">ОТКРЫТЬ ❤️</button>
+ </div>
+
+ <div id="greeting">
+  <div class="letter">
+   <div style="font-size:45px">🎄❤️🎄</div>
+   <h1>С Новым годом, мама!</h1>
+   <p>В этом году ты была очень хорошей мамой, я тебя очень люблю, с Новым годом!</p>
+   <div style="font-size:38px;margin-top:20px">❤️❄️❤️</div>
+  </div>
+ </div>
+</div>
+
 <script>
 const c=document.getElementById("love");
 const ctx=c.getContext("2d");
 let W,H,dpr,snow=[];
-let heartSize=150,cx=0,cy=0;
+let heartSize,cx,cy;
 
 function resize(){
  dpr=Math.min(devicePixelRatio||1,2);
- W=innerWidth; H=innerHeight;
- c.width=W*dpr; c.height=H*dpr;
+ W=innerWidth;
+ H=innerHeight;
+ c.width=W*dpr;
+ c.height=H*dpr;
  ctx.setTransform(dpr,0,0,dpr,0,0);
- heartSize=Math.min(W*.43,H*.32);
- cx=W/2; cy=H*.39;
- snow=Array.from({length:Math.min(150,Math.floor(W*H/4500))},()=>({
-  x:Math.random()*W,y:Math.random()*H,
+
+ heartSize=Math.min(W*.43,H*.32,190);
+ cx=W/2;
+ cy=H*.39;
+
+ snow=Array.from({length:Math.min(150,Math.floor(W*H/4000))},()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
   r:Math.random()*2.5+.5,
   v:Math.random()*.8+.35,
   drift:Math.random()*1.2-.6
@@ -36,6 +155,29 @@ function resize(){
 addEventListener("resize",resize);
 resize();
 
+/* Снег */
+function drawSnow(){
+ for(const p of snow){
+  p.y+=p.v;
+  p.x+=p.drift*.25;
+  if(p.y>H+5){
+   p.y=-5;
+   p.x=Math.random()*W;
+  }
+  if(p.x>W)p.x=0;
+  if(p.x<0)p.x=W;
+
+  ctx.beginPath();
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  ctx.shadowColor="#bdeaff";
+  ctx.shadowBlur=8;
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.shadowBlur=0;
+}
+
+/* Контур сердца */
 function heartPath(){
  ctx.beginPath();
  ctx.moveTo(0,.82);
@@ -46,23 +188,7 @@ function heartPath(){
  ctx.closePath();
 }
 
-function drawSnow(){
- for(const p of snow){
-  p.y+=p.v;
-  p.x+=p.drift*.25;
-  if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
-  if(p.x>W)p.x=0;
-  if(p.x<0)p.x=W;
-  ctx.beginPath();
-  ctx.fillStyle="rgba(255,255,255,.85)";
-  ctx.shadowColor="#bdeaff";
-  ctx.shadowBlur=8;
-  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fill();
- }
- ctx.shadowBlur=0;
-}
-
+/* Листва */
 function drawLeaf(x,y,a,color){
  ctx.save();
  ctx.translate(x,y);
@@ -74,10 +200,12 @@ function drawLeaf(x,y,a,color){
  ctx.restore();
 }
 
+/* Новогодняя гирлянда */
 function drawGarland(){
  ctx.lineCap="round";
  ctx.strokeStyle="#245d36";
  ctx.lineWidth=.035;
+
  ctx.beginPath();
  ctx.moveTo(-.88,-.36);
  ctx.bezierCurveTo(-.68,-.83,-.25,-.65,0,-.52);
@@ -93,6 +221,7 @@ function drawGarland(){
    drawLeaf(x,y+.045,.7,"#398b4e");
   }
  }
+
  for(let i=0;i<7;i++){
   let x=-.72+i*.24;
   let y=-.48-.23*Math.sin((x+.85)*Math.PI/1.7);
@@ -106,12 +235,13 @@ function drawGarland(){
  ctx.shadowBlur=0;
 }
 
+/* Сердце */
 function drawHeart(t){
  ctx.save();
  ctx.translate(cx,cy);
- ctx.scale(heartSize,heartSize);
+
  let pulse=1+Math.sin(t*.0015)*.025;
- ctx.scale(pulse,pulse);
+ ctx.scale(heartSize*pulse,heartSize*pulse);
 
  heartPath();
  ctx.shadowColor="#ff168f";
@@ -128,6 +258,7 @@ function drawHeart(t){
  grad.addColorStop(0,"#fff0fa");
  grad.addColorStop(.5,"#ff4ca8");
  grad.addColorStop(1,"#ffb4dc");
+
  ctx.fillStyle=grad;
  ctx.shadowColor="#ff168f";
  ctx.shadowBlur=8;
@@ -152,62 +283,76 @@ function drawHeart(t){
  ctx.restore();
 }
 
+/* Снеговик */
 function drawSnowman(y){
- let x=W/2;
  ctx.save();
- ctx.translate(x,y);
+ ctx.translate(W/2,y);
 
- // Тень и снежные сугробы
- ctx.fillStyle="rgba(220,240,255,.25)";
+ ctx.fillStyle="rgba(220,240,255,.3)";
  ctx.beginPath();
  ctx.ellipse(0,40,65,10,0,0,Math.PI*2);
  ctx.fill();
 
- // Тело
  ctx.fillStyle="#f8fcff";
  ctx.shadowColor="#b8e7ff";
  ctx.shadowBlur=12;
- ctx.beginPath();ctx.arc(0,17,25,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(0,-17,18,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(0,17,25,0,Math.PI*2);
+ ctx.fill();
+ ctx.beginPath();
+ ctx.arc(0,-17,18,0,Math.PI*2);
+ ctx.fill();
  ctx.shadowBlur=0;
 
- // Глаза
  ctx.fillStyle="#172238";
- ctx.beginPath();ctx.arc(-6,-21,2.2,0,7);ctx.fill();
- ctx.beginPath();ctx.arc(6,-21,2.2,0,7);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(-6,-21,2.2,0,7);
+ ctx.fill();
+ ctx.beginPath();
+ ctx.arc(6,-21,2.2,0,7);
+ ctx.fill();
 
- // Морковка
  ctx.fillStyle="#ff9b35";
- ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(13,-13);ctx.lineTo(0,-10);ctx.fill();
+ ctx.beginPath();
+ ctx.moveTo(0,-16);
+ ctx.lineTo(13,-13);
+ ctx.lineTo(0,-10);
+ ctx.fill();
 
- // Пуговицы
  ctx.fillStyle="#29344d";
  for(let yy=2;yy<=24;yy+=10){
-  ctx.beginPath();ctx.arc(0,yy,2,0,7);ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0,yy,2,0,7);
+  ctx.fill();
  }
 
- // Шарф
  ctx.fillStyle="#e52e68";
  ctx.fillRect(-18,-5,36,6);
  ctx.fillRect(8,-3,6,17);
 
- // Шапка
  ctx.fillStyle="#b51d50";
  ctx.fillRect(-17,-43,34,7);
  ctx.fillRect(-11,-60,22,18);
  ctx.fillStyle="#fff";
- ctx.beginPath();ctx.arc(0,-61,4,0,7);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(0,-61,4,0,7);
+ ctx.fill();
 
- // Руки
  ctx.strokeStyle="#75452d";
  ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(-22,8);ctx.lineTo(-38,-2);ctx.lineTo(-43,-9);
- ctx.moveTo(22,8);ctx.lineTo(38,-2);ctx.lineTo(43,-9);
+ ctx.beginPath();
+ ctx.moveTo(-22,8);
+ ctx.lineTo(-38,-2);
+ ctx.lineTo(-43,-9);
+ ctx.moveTo(22,8);
+ ctx.lineTo(38,-2);
+ ctx.lineTo(43,-9);
  ctx.stroke();
 
  ctx.restore();
 }
 
+/* Анимация */
 function draw(t){
  ctx.clearRect(0,0,W,H);
 
@@ -217,7 +362,6 @@ function draw(t){
  ctx.fillStyle=bg;
  ctx.fillRect(0,0,W,H);
 
- // Звёздочки
  for(let i=0;i<35;i++){
   let x=(i*137)%W;
   let y=(i*83)%H;
@@ -242,7 +386,6 @@ function draw(t){
  let snowmanY=Math.min(H-95,cy+heartSize*.95+65);
  drawSnowman(snowmanY);
 
- // Нижняя надпись и снежная шапочка
  ctx.font="bold 19px Arial";
  ctx.textAlign="center";
  ctx.fillStyle="#ffb5dc";
@@ -259,6 +402,20 @@ function draw(t){
  requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+
+/* Открытие открытки */
+document.getElementById("openCard").onclick=function(){
+ document.getElementById("postcard").style.display="none";
+ document.getElementById("greeting").style.display="block";
+
+ setTimeout(function(){
+  document.getElementById("intro").classList.add("hide");
+ },10000);
+
+ setTimeout(function(){
+  document.getElementById("intro").style.display="none";
+ },11500);
+};
 </script>
 </body>
 </html>
