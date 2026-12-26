@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Я тебя люблю ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:#08000b;
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="love"></canvas>
+<script>
+const c=document.getElementById("love");
+const ctx=c.getContext("2d");
+let W,H,dpr,particles=[];
+function resize(){
+dpr=Math.min(devicePixelRatio||1,1.5);
+W=innerWidth;H=innerHeight;
+c.width=W*dpr;c.height=H*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<35;i++)
+particles.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+1,v:.2+Math.random()*.4});
+
+function inside(x,y){
+let a=x*x+2.25*y*y-1;
+return a*a*a-x*x*y*y*y<=0;
+}
+function draw(t){
+ctx.clearRect(0,0,W,H);
+for(let p of particles){
+p.y-=p.v;
+if(p.y<0){p.y=H;p.x=Math.random()*W}
+ctx.fillStyle="#ff70b8";
+ctx.globalAlpha=.5;
+ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill();
+}
+ctx.globalAlpha=1;
+
+let s=Math.min(W*.38,H*.4)*(1+Math.sin(t*.0018)*.025);
+let cx=W/2,cy=H/2;
+ctx.save();
+ctx.translate(cx,cy);
+ctx.scale(s,s);
+ctx.beginPath();
+ctx.moveTo(0,.35);
+ctx.bezierCurveTo(-.95,-.15,-.55,-.9,0,-.48);
+ctx.bezierCurveTo(.55,-.9,.95,-.15,0,.35);
+ctx.closePath();
+ctx.shadowColor="#ff168f";
+ctx.shadowBlur=30;
+ctx.fillStyle="rgba(255,20,130,.12)";
+ctx.fill();
+ctx.clip();
+
+ctx.font="bold .075px Arial";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+let grad=ctx.createLinearGradient(-1,-1,1,1);
+grad.addColorStop(0,"#fff0fa");
+grad.addColorStop(.5,"#ff168f");
+grad.addColorStop(1,"#ff9bda");
+ctx.fillStyle=grad;
+ctx.shadowColor="#ff1493";
+ctx.shadowBlur=8;
+for(let y=-1;y<1;y+=.105){
+for(let x=-1.5;x<1.5;x+=.65){
+ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ♥",x,y);
+}
+}
+ctx.restore();
+ctx.globalAlpha=1;
+ctx.textAlign="center";
+ctx.font="bold 17px Arial";
+ctx.fillStyle="#ff9bd5";
+ctx.shadowColor="#ff1493";
+ctx.shadowBlur=15;
+ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ❤️",cx,cy+s*.9);
+ctx.shadowBlur=0;
+requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
