@@ -7,96 +7,86 @@
 <title>Для самой лучшей мамы ❤️</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#090b1c;
- overflow:hidden;
- font-family:Arial,sans-serif;
-}
-canvas{
- display:block;
- width:100vw;
- height:100vh;
-}
+body{background:#090b1c;overflow:hidden;font-family:Arial,sans-serif}
+canvas{display:block;width:100vw;height:100vh}
 
-/* Открытка */
 #intro{
- position:fixed;
- inset:0;
- z-index:10;
- display:flex;
- align-items:center;
- justify-content:center;
- background:linear-gradient(145deg,#100b24,#40152f,#130d25);
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 50% 20%,#713052 0%,transparent 55%),linear-gradient(145deg,#10091f,#351329,#10091f);
  transition:opacity 1.5s ease;
 }
 #postcard{
- width:86%;
- max-width:370px;
- padding:35px 22px;
- text-align:center;
- color:#b52d68;
- background:linear-gradient(145deg,#fff8fb,#ffe6f0);
- border:5px double #e9a1bd;
- border-radius:18px;
- box-shadow:0 0 40px #ff5ba7;
+ position:relative;width:88%;max-width:390px;
+ padding:35px 22px 32px;text-align:center;color:#a52c62;
+ background:linear-gradient(145deg,#fffafd,#ffe5ef);
+ border:5px double #e9a1bd;border-radius:22px;
+ box-shadow:0 0 25px #ff8cbe,0 0 65px #ff4d9d55,inset 0 0 25px #ffc8dc;
  animation:float 3s ease-in-out infinite;
 }
+#postcard:before,#postcard:after{
+ content:"✦";position:absolute;color:#e9a1bd;font-size:25px;
+}
+#postcard:before{top:12px;left:17px}
+#postcard:after{bottom:12px;right:17px}
 .envelope{
- font-size:85px;
- margin-bottom:15px;
+ position:relative;width:125px;height:85px;margin:8px auto 28px;
+ background:linear-gradient(145deg,#f7a7c7,#e85d99);
+ border-radius:8px;box-shadow:0 9px 18px #b82e6a55;
 }
-#postcard h1{
- font-size:27px;
- margin-bottom:18px;
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:62px solid transparent;border-right:62px solid transparent;
+ border-top:48px solid #ffcee0;
 }
-#postcard p{
- font-size:21px;
- margin-bottom:25px;
+.envelope:after{
+ content:"";position:absolute;bottom:0;left:0;
+ border-left:62px solid transparent;border-right:62px solid transparent;
+ border-bottom:47px solid #f48bb6;
 }
+.seal{
+ position:absolute;z-index:2;top:35px;left:50%;transform:translateX(-50%);
+ width:31px;height:31px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffb3cf,#c92165);
+ color:white;font-size:20px;line-height:31px;
+ box-shadow:0 2px 7px #8e174b88;
+}
+#postcard h1{font-size:30px;margin-bottom:17px;line-height:1.2}
+#postcard p{font-size:23px;margin-bottom:24px}
 #openCard{
- border:0;
- border-radius:30px;
- padding:15px 32px;
- color:white;
- background:#e83d87;
- font-size:17px;
- font-weight:bold;
- box-shadow:0 5px 15px #e83d8766;
+ border:2px solid #fff0f6;border-radius:35px;padding:16px 35px;
+ color:white;background:linear-gradient(135deg,#f45b9d,#c92770);
+ font-size:19px;font-weight:bold;box-shadow:0 6px 18px #d52d7966;
 }
 #openCard:active{transform:scale(.95)}
 
 #greeting{
- display:none;
- width:100%;
- padding:22px;
- text-align:center;
+ display:none;width:100%;padding:22px;text-align:center;
  animation:appear 1.5s ease;
 }
 .letter{
- max-width:370px;
- margin:auto;
- padding:35px 22px;
- color:#b52d68;
- background:#fff0f6;
- border:5px double #e9a1bd;
- border-radius:18px;
- box-shadow:0 0 40px #ff5ba7;
+ position:relative;overflow:hidden;
+ max-width:390px;margin:auto;padding:35px 24px;
+ color:#a52c62;
+ background:linear-gradient(145deg,#fffafd,#ffe5ef);
+ border:6px double #e9a1bd;border-radius:24px;
+ box-shadow:0 0 35px #ff5ba7,inset 0 0 30px #ffd5e5;
 }
-.letter h1{
- font-size:28px;
- margin:20px 0;
+.letter:before,.letter:after{
+ content:"";position:absolute;width:85px;height:85px;
+ border:3px solid #f3a5c4;border-radius:50%;
+ opacity:.5;
 }
-.letter p{
- font-size:22px;
- line-height:1.6;
-}
-#intro.hide{
- opacity:0;
- pointer-events:none;
-}
+.letter:before{top:-48px;left:-42px}
+.letter:after{bottom:-48px;right:-42px}
+.letter h1{font-size:32px;margin:20px 0;color:#bd286a}
+.letter p{font-size:24px;line-height:1.55;font-weight:500}
+.letter .decoration{font-size:38px;margin:12px 0}
+.letter .small{font-size:19px;margin-top:18px;color:#d34b83}
+#intro.hide{opacity:0;pointer-events:none}
 @keyframes float{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-9px)}
+ 0%,100%{transform:translateY(0) rotate(-.5deg)}
+ 50%{transform:translateY(-9px) rotate(.5deg)}
 }
 @keyframes appear{
  from{opacity:0;transform:scale(.8)}
@@ -110,18 +100,19 @@ canvas{
 
 <div id="intro">
  <div id="postcard">
-  <div class="envelope">💌</div>
+  <div class="envelope"><div class="seal">♥</div></div>
   <h1>Для самой лучшей мамы ❤️</h1>
-  <p>Открой меня 🎄</p>
-  <button id="openCard">ОТКРЫТЬ ❤️</button>
+  <p>Тебе пришло письмо 🎄</p>
+  <button id="openCard">ОТКРЫТЬ ПИСЬМО 💌</button>
  </div>
 
  <div id="greeting">
   <div class="letter">
-   <div style="font-size:45px">🎄❤️🎄</div>
+   <div class="decoration">🎀 🎄 🎀</div>
    <h1>С Новым годом, мама!</h1>
    <p>В этом году ты была очень хорошей мамой, я тебя очень люблю, с Новым годом!</p>
-   <div style="font-size:38px;margin-top:20px">❤️❄️❤️</div>
+   <div class="decoration">❤️ ❄️ ❤️</div>
+   <div class="small">Ты самая лучшая мама на свете!</div>
   </div>
  </div>
 </div>
@@ -134,19 +125,14 @@ let heartSize,cx,cy;
 
 function resize(){
  dpr=Math.min(devicePixelRatio||1,2);
- W=innerWidth;
- H=innerHeight;
- c.width=W*dpr;
- c.height=H*dpr;
+ W=innerWidth;H=innerHeight;
+ c.width=W*dpr;c.height=H*dpr;
  ctx.setTransform(dpr,0,0,dpr,0,0);
+ heartSize=Math.min(W*.49,H*.36,230);
+ cx=W/2;cy=H*.37;
 
- heartSize=Math.min(W*.43,H*.32,190);
- cx=W/2;
- cy=H*.39;
-
- snow=Array.from({length:Math.min(150,Math.floor(W*H/4000))},()=>({
-  x:Math.random()*W,
-  y:Math.random()*H,
+ snow=Array.from({length:Math.min(170,Math.floor(W*H/3500))},()=>({
+  x:Math.random()*W,y:Math.random()*H,
   r:Math.random()*2.5+.5,
   v:Math.random()*.8+.35,
   drift:Math.random()*1.2-.6
@@ -158,26 +144,19 @@ resize();
 /* Снег */
 function drawSnow(){
  for(const p of snow){
-  p.y+=p.v;
-  p.x+=p.drift*.25;
-  if(p.y>H+5){
-   p.y=-5;
-   p.x=Math.random()*W;
-  }
+  p.y+=p.v;p.x+=p.drift*.25;
+  if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
   if(p.x>W)p.x=0;
   if(p.x<0)p.x=W;
-
   ctx.beginPath();
-  ctx.fillStyle="rgba(255,255,255,.9)";
-  ctx.shadowColor="#bdeaff";
-  ctx.shadowBlur=8;
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.shadowColor="#bdeaff";ctx.shadowBlur=8;
   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
   ctx.fill();
  }
  ctx.shadowBlur=0;
 }
 
-/* Контур сердца */
 function heartPath(){
  ctx.beginPath();
  ctx.moveTo(0,.82);
@@ -188,24 +167,16 @@ function heartPath(){
  ctx.closePath();
 }
 
-/* Листва */
 function drawLeaf(x,y,a,color){
- ctx.save();
- ctx.translate(x,y);
- ctx.rotate(a);
+ ctx.save();ctx.translate(x,y);ctx.rotate(a);
  ctx.fillStyle=color;
- ctx.beginPath();
- ctx.ellipse(0,0,.09,.035,0,0,Math.PI*2);
- ctx.fill();
- ctx.restore();
+ ctx.beginPath();ctx.ellipse(0,0,.09,.035,0,0,Math.PI*2);
+ ctx.fill();ctx.restore();
 }
 
-/* Новогодняя гирлянда */
 function drawGarland(){
  ctx.lineCap="round";
- ctx.strokeStyle="#245d36";
- ctx.lineWidth=.035;
-
+ ctx.strokeStyle="#245d36";ctx.lineWidth=.035;
  ctx.beginPath();
  ctx.moveTo(-.88,-.36);
  ctx.bezierCurveTo(-.68,-.83,-.25,-.65,0,-.52);
@@ -221,38 +192,31 @@ function drawGarland(){
    drawLeaf(x,y+.045,.7,"#398b4e");
   }
  }
-
  for(let i=0;i<7;i++){
   let x=-.72+i*.24;
   let y=-.48-.23*Math.sin((x+.85)*Math.PI/1.7);
   ctx.beginPath();
   ctx.fillStyle=i%2?"#ffcf68":"#e83465";
-  ctx.shadowColor=ctx.fillStyle;
-  ctx.shadowBlur=10;
-  ctx.arc(x,y,.035,0,Math.PI*2);
-  ctx.fill();
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;
+  ctx.arc(x,y,.035,0,Math.PI*2);ctx.fill();
  }
  ctx.shadowBlur=0;
 }
 
-/* Сердце */
+/* Сердце. Возвращён прежний размер текста */
 function drawHeart(t){
  ctx.save();
  ctx.translate(cx,cy);
-
  let pulse=1+Math.sin(t*.0015)*.025;
  ctx.scale(heartSize*pulse,heartSize*pulse);
 
  heartPath();
- ctx.shadowColor="#ff168f";
- ctx.shadowBlur=35;
+ ctx.shadowColor="#ff168f";ctx.shadowBlur=35;
  ctx.fillStyle="rgba(255,30,130,.18)";
- ctx.fill();
- ctx.shadowBlur=0;
+ ctx.fill();ctx.shadowBlur=0;
 
  ctx.save();
- heartPath();
- ctx.clip();
+ heartPath();ctx.clip();
 
  let grad=ctx.createLinearGradient(-.7,-.8,.7,.8);
  grad.addColorStop(0,"#fff0fa");
@@ -260,161 +224,121 @@ function drawHeart(t){
  grad.addColorStop(1,"#ffb4dc");
 
  ctx.fillStyle=grad;
- ctx.shadowColor="#ff168f";
- ctx.shadowBlur=8;
+ ctx.shadowColor="#ff168f";ctx.shadowBlur=5;
  ctx.font="bold .075px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
+ ctx.textAlign="center";ctx.textBaseline="middle";
 
- for(let row=0;row<17;row++){
-  let y=((row*.115+t*.00012)%1.9)-.95;
-  for(let x=-1.1;x<=1.1;x+=.52){
-   ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ♥",x,y);
+ for(let row=0;row<19;row++){
+  let y=-.9+row*.1;
+  for(let x=-1.05;x<=1.05;x+=.48){
+   ctx.fillText("Я ТЕБЯ ЛЮБЛЮ",x,y);
   }
  }
  ctx.restore();
 
  heartPath();
  ctx.strokeStyle="rgba(255,170,220,.8)";
- ctx.lineWidth=.012;
- ctx.stroke();
-
+ ctx.lineWidth=.012;ctx.stroke();
  drawGarland();
  ctx.restore();
 }
 
-/* Снеговик */
+/* Снеговик немного больше и ниже сердца */
 function drawSnowman(y){
  ctx.save();
  ctx.translate(W/2,y);
+ ctx.scale(1.8,1.8);
 
  ctx.fillStyle="rgba(220,240,255,.3)";
- ctx.beginPath();
- ctx.ellipse(0,40,65,10,0,0,Math.PI*2);
- ctx.fill();
+ ctx.beginPath();ctx.ellipse(0,40,65,10,0,0,Math.PI*2);ctx.fill();
 
  ctx.fillStyle="#f8fcff";
- ctx.shadowColor="#b8e7ff";
- ctx.shadowBlur=12;
- ctx.beginPath();
- ctx.arc(0,17,25,0,Math.PI*2);
- ctx.fill();
- ctx.beginPath();
- ctx.arc(0,-17,18,0,Math.PI*2);
- ctx.fill();
+ ctx.shadowColor="#b8e7ff";ctx.shadowBlur=12;
+ ctx.beginPath();ctx.arc(0,17,25,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(0,-17,18,0,Math.PI*2);ctx.fill();
  ctx.shadowBlur=0;
 
  ctx.fillStyle="#172238";
- ctx.beginPath();
- ctx.arc(-6,-21,2.2,0,7);
- ctx.fill();
- ctx.beginPath();
- ctx.arc(6,-21,2.2,0,7);
- ctx.fill();
+ ctx.beginPath();ctx.arc(-6,-21,2.2,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(6,-21,2.2,0,7);ctx.fill();
 
  ctx.fillStyle="#ff9b35";
- ctx.beginPath();
- ctx.moveTo(0,-16);
- ctx.lineTo(13,-13);
- ctx.lineTo(0,-10);
- ctx.fill();
+ ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(13,-13);ctx.lineTo(0,-10);ctx.fill();
 
  ctx.fillStyle="#29344d";
  for(let yy=2;yy<=24;yy+=10){
-  ctx.beginPath();
-  ctx.arc(0,yy,2,0,7);
-  ctx.fill();
+  ctx.beginPath();ctx.arc(0,yy,2,0,7);ctx.fill();
  }
 
  ctx.fillStyle="#e52e68";
- ctx.fillRect(-18,-5,36,6);
- ctx.fillRect(8,-3,6,17);
+ ctx.fillRect(-18,-5,36,6);ctx.fillRect(8,-3,6,17);
 
  ctx.fillStyle="#b51d50";
- ctx.fillRect(-17,-43,34,7);
- ctx.fillRect(-11,-60,22,18);
+ ctx.fillRect(-17,-43,34,7);ctx.fillRect(-11,-60,22,18);
  ctx.fillStyle="#fff";
- ctx.beginPath();
- ctx.arc(0,-61,4,0,7);
- ctx.fill();
+ ctx.beginPath();ctx.arc(0,-61,4,0,7);ctx.fill();
 
- ctx.strokeStyle="#75452d";
- ctx.lineWidth=3;
+ ctx.strokeStyle="#75452d";ctx.lineWidth=3;
  ctx.beginPath();
- ctx.moveTo(-22,8);
- ctx.lineTo(-38,-2);
- ctx.lineTo(-43,-9);
- ctx.moveTo(22,8);
- ctx.lineTo(38,-2);
- ctx.lineTo(43,-9);
+ ctx.moveTo(-22,8);ctx.lineTo(-38,-2);ctx.lineTo(-43,-9);
+ ctx.moveTo(22,8);ctx.lineTo(38,-2);ctx.lineTo(43,-9);
  ctx.stroke();
-
  ctx.restore();
 }
 
-/* Анимация */
 function draw(t){
  ctx.clearRect(0,0,W,H);
 
  let bg=ctx.createLinearGradient(0,0,0,H);
  bg.addColorStop(0,"#090b20");
  bg.addColorStop(1,"#24102c");
- ctx.fillStyle=bg;
- ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 
  for(let i=0;i<35;i++){
-  let x=(i*137)%W;
-  let y=(i*83)%H;
+  let x=(i*137)%W,y=(i*83)%H;
   ctx.globalAlpha=.3+Math.sin(t*.001+i)*.25;
-  ctx.fillStyle="#fff2c9";
-  ctx.fillRect(x,y,2,2);
+  ctx.fillStyle="#fff2c9";ctx.fillRect(x,y,2,2);
  }
  ctx.globalAlpha=1;
 
+ /* Снег на фоне, до текста */
  drawSnow();
 
  ctx.textAlign="center";
- ctx.font="bold 17px Arial";
+ ctx.font="bold 29px Arial";
  ctx.fillStyle="#ffe5f3";
- ctx.shadowColor="#ff5cac";
- ctx.shadowBlur=15;
- ctx.fillText("С НОВЫМ ГОДОМ, МАМА! 🎄",W/2,35);
+ ctx.shadowColor="#ff5cac";ctx.shadowBlur=15;
+ ctx.fillText("С НОВЫМ ГОДОМ, МАМА! 🎄",W/2,38);
  ctx.shadowBlur=0;
 
  drawHeart(t);
 
- let snowmanY=Math.min(H-95,cy+heartSize*.95+65);
+ /* Снеговик находится ниже сердца */
+ let snowmanY=Math.min(H-125,cy+heartSize*1.35+65);
  drawSnowman(snowmanY);
 
- ctx.font="bold 19px Arial";
+ ctx.font="bold 31px Arial";
  ctx.textAlign="center";
  ctx.fillStyle="#ffb5dc";
- ctx.shadowColor="#ff168f";
- ctx.shadowBlur=13;
- ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ❤️",W/2,H-35);
+ ctx.shadowColor="#ff168f";ctx.shadowBlur=13;
+ ctx.fillText("Я ТЕБЯ ЛЮБЛЮ ❤️",W/2,H-30);
  ctx.shadowBlur=0;
-
- ctx.fillStyle="#fff";
- ctx.beginPath();
- ctx.ellipse(W/2,H-52,105,5,0,0,Math.PI*2);
- ctx.fill();
 
  requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 
-/* Открытие открытки */
 document.getElementById("openCard").onclick=function(){
  document.getElementById("postcard").style.display="none";
  document.getElementById("greeting").style.display="block";
 
  setTimeout(function(){
   document.getElementById("intro").classList.add("hide");
- },10000);
+ },5000);
 
  setTimeout(function(){
   document.getElementById("intro").style.display="none";
- },11500);
+ },6500);
 };
 </script>
 </body>
